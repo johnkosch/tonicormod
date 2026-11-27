@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonicization or Modulation?</title>
+<script src="https://www.verovio.org/javascript/latest/verovio-toolkit-wasm.js"></script>
+<style>
+:root{--ink:#202a35;--muted:#647180;--paper:#f5f7fa;--panel:#fff;--line:#dce2e8;--blue:#285c83;--blue2:#eaf2f8;--green:#24744d;--greenbg:#eaf6ef;--red:#a33d3d;--redbg:#fbefef;--gold:#9a6a17;--goldbg:#fff7e7;--shadow:0 8px 28px rgba(28,43,57,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}.shell{max-width:1180px;margin:0 auto;padding:30px 22px 64px}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.eyebrow{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:800}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:.78rem;background:#fff}.hero{margin-bottom:24px}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,5vw,3.3rem);font-weight:600;letter-spacing:-.035em;margin:5px 0 8px}.hero p{color:var(--muted);margin:0;max-width:760px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin:18px 0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}.panel h2{font-size:1.08rem;margin:0 0 4px}.sub{color:var(--muted);font-size:.88rem}.score-wrap{overflow-x:auto;border:1px solid #e6e9ed;border-radius:12px;background:#fff;padding:10px 8px 12px;min-height:245px}.score-wrap svg{display:block;width:1900px;max-width:none;margin:0 auto}.score-wrap .analysis-grid{width:1900px;min-width:1900px;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible;padding:0 0 4px;margin:0 auto}.score-wrap .chord-card{min-width:0;border-radius:0;border-top:2px solid #cbd4dc;border-bottom:0;border-left:0;border-right:1px solid #e3e8ed;background:#fbfcfd;padding:9px 10px 11px}.score-wrap .chord-card:first-child{border-left:1px solid #e3e8ed}.score-wrap .chord-card.secondary{background:#eaf3fa;border-top-color:#285c83}.score-wrap .chord-card.pivot{background:#f4edf8;border-top-color:#80539a}.bracket-tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pivot-bracket-bar:before,.pivot-bracket-bar:after{border-color:#80539a}.pivot-bracket-bar{--bracket-left:0px;--bracket-width:0px}.pivot-bracket-bar.bracket-correct:before{border-top-color:var(--green)}.pivot-bracket-bar.bracket-incorrect:before{border-top-color:var(--red)}.pivot-answer-fields{display:grid;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid #d9c9e2}.pivot-answer-fields label{font-size:.68rem;font-weight:750;color:#654078;line-height:1.2}.pivot-input{width:100%;min-width:0;border:1px solid #cbd4dc;border-radius:7px;padding:7px 5px;font-size:.8rem;text-align:center;background:white;color:var(--ink)}.pivot-answer-fields .field-entry{gap:2px}.pivot-answer-fields .field-result{flex-basis:17px;width:17px;height:17px;font-size:12px}.score-wrap .rn-input{font-size:1.12rem;padding:9px 4px}.score-wrap .bracket-bar{width:1900px;min-width:1900px;margin:0 auto;height:25px;position:relative;--bracket-left:0px;--bracket-width:0px}.bracket-bar:before{content:"";position:absolute;left:var(--bracket-left);width:var(--bracket-width);top:12px;border-top:2px solid var(--blue)}.bracket-bar:after{content:"";position:absolute;left:var(--bracket-left);width:var(--bracket-width);top:12px;height:9px;border-left:2px solid var(--blue);border-right:2px solid var(--blue);pointer-events:none}.bracket-handle{position:absolute;top:4px;left:var(--handle-x);transform:translateX(-50%);width:18px;height:18px;border:2px solid var(--blue);border-radius:50%;background:#fff;z-index:3;cursor:ew-resize;touch-action:none;display:block}.bracket-handle:focus{outline:3px solid #91b9d6;outline-offset:2px}.bracket-handle:focus{outline:3px solid #91b9d6;outline-offset:2px}.score-loading{padding:76px 20px;text-align:center;color:var(--muted)}.classification{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.choice{border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:17px 18px;text-align:left;cursor:pointer;transition:.16s}.choice:hover{border-color:var(--blue);background:var(--blue2);transform:translateY(-1px)}.choice strong{display:block;font-size:1.03rem}.choice span{font-size:.82rem;color:var(--muted)}button:focus-visible,input:focus-visible{outline:3px solid #91b9d6;outline-offset:2px}.choice:disabled{cursor:default;transform:none;opacity:.65}.choice.correct{border-color:var(--green);background:var(--greenbg)}.choice.incorrect{border-color:var(--red);background:var(--redbg)}.feedback{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--blue2);border:1px solid #d3e2ed}.feedback.good{background:var(--greenbg);border-color:#c7e6d3}.feedback.bad{background:var(--redbg);border-color:#efd0d0}.feedback strong{display:block;margin-bottom:3px}.hidden{display:none!important}.analysis-intro{margin:0 0 16px;color:var(--muted);font-size:.9rem}.analysis-grid{display:grid;grid-template-columns:repeat(7,minmax(112px,1fr));gap:9px;overflow-x:auto;padding:3px 2px 12px}.chord-card{position:relative;min-width:112px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;padding:11px 9px 10px;transition:.15s}.chord-card.secondary{background:#f0f6fb;border-color:#78a5c4;box-shadow:inset 0 0 0 1px #b7d0e2}.chord-number{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin-bottom:8px}.rn-input{width:100%;min-width:0;border:1px solid #cbd4dc;border-radius:8px;padding:10px 7px;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;text-align:center;background:white;color:var(--ink)}.rn-input::placeholder{font-family:Inter,system-ui,sans-serif;font-size:.75rem;color:#9aa5af}.tools{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}.tool-btn,.secondary-btn,.plain-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--ink);font-weight:650;cursor:pointer}.tool-btn[data-insert="ø"]{font-size:.78em;vertical-align:super;line-height:1}.tool-btn{font-family:Georgia,serif;font-size:1rem;min-width:42px}.tool-btn:hover,.secondary-btn:hover,.plain-btn:hover{border-color:var(--blue);background:var(--blue2)}.tool-label{font-size:.75rem;color:var(--muted);font-weight:750;align-self:center;margin-right:2px}.key-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px;padding:13px 14px;border:1px dashed #9bb6c9;background:#f5f9fc;border-radius:11px}.key-row label{font-weight:750;font-size:.88rem}.key-row input{border:1px solid #cbd4dc;border-radius:8px;padding:9px 10px;min-width:180px;font-size:.95rem}.bracket-instructions{font-size:.84rem;color:var(--muted);margin:8px 0 12px}.bracket-tool{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--blue);background:var(--blue2);color:var(--blue);border-radius:9px;padding:9px 12px;font-weight:750;cursor:grab;user-select:none}.bracket-tool:active{cursor:grabbing}.bracket-glyph{font-family:Georgia,serif;font-size:1.55rem;line-height:.8}.chord-card.drop-target{outline:2px dashed var(--blue);outline-offset:2px}.bracket-bar{height:14px;position:relative;margin:2px 0 8px;display:none}.bracket-bar.visible{display:block}.bracket-bar:before{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--blue)}.bracket-bar:after{content:"";position:absolute;left:0;right:0;top:4px;height:9px;border-left:2px solid var(--blue);border-right:2px solid var(--blue)}.analysis-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:9px;padding:10px 15px;font-weight:750;cursor:pointer}.primary:hover{background:#1d496a}.secondary-btn{padding:10px 13px}.note{font-size:.8rem;color:var(--muted);margin-top:14px}.status{font-size:.82rem;color:var(--muted);min-height:1.2em;margin-top:8px}.chord-card.answer-correct{border-color:#6eae89;background:#eff8f2}.chord-card.answer-incorrect{border-color:#d58a8a;background:#fff3f3}.grade-list{margin:8px 0 0;padding-left:20px}.grade-list li{margin:3px 0}.grade-list .ok{color:var(--green)}.grade-list .no{color:var(--red)}
+.field-entry{display:flex;align-items:center;gap:5px;min-width:0}.field-entry .rn-input{flex:1;min-width:0}.field-result{display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;width:21px;height:21px;border-radius:50%;font:800 14px/1 system-ui,sans-serif;color:transparent;background:transparent}.field-result.correct{color:var(--green);background:var(--greenbg)}.field-result.incorrect{color:var(--red);background:var(--redbg)}.rn-input.mark-correct,.key-row input.mark-correct{border:2px solid var(--green);background:var(--greenbg)}.rn-input.mark-incorrect,.key-row input.mark-incorrect{border:2px solid var(--red);background:var(--redbg)}.key-entry{display:flex;align-items:center;gap:6px}@media(max-width:700px){.shell{padding:20px 13px 45px}.panel{padding:16px}.classification{grid-template-columns:1fr}.panel-head{display:block}.pill{display:inline-block;margin-top:8px}.analysis-grid{grid-template-columns:repeat(7,112px)}}
+
+/* The bracket line and both drag handles share one positioning context. */
+.score-wrap .bracket-bar{height:30px;position:relative;box-sizing:border-box;}
+.score-wrap .bracket-bar:before,.score-wrap .bracket-bar:after{content:none!important;}
+.score-wrap .bracket-line{position:absolute;left:var(--bracket-left,0px);width:var(--bracket-width,0px);top:14px;height:10px;border-top:2px solid var(--blue);border-left:2px solid var(--blue);border-right:2px solid var(--blue);pointer-events:none;box-sizing:border-box;}
+.score-wrap .bracket-bar.bracket-correct .bracket-line{border-color:var(--green)}.score-wrap .bracket-bar.bracket-incorrect .bracket-line{border-color:var(--red)}.score-wrap .bracket-bar.bracket-correct .bracket-handle{border-color:var(--green)}.score-wrap .bracket-bar.bracket-incorrect .bracket-handle{border-color:var(--red)}
+.score-wrap .bracket-handle{position:absolute;top:5px;left:var(--handle-x,0px);transform:translateX(-50%);width:18px;height:18px;border:2px solid var(--blue);border-radius:50%;background:#fff;z-index:4;cursor:ew-resize;touch-action:none;display:block;padding:0;margin:0;}
+
+.score-wrap .analysis-controls{width:1900px;min-width:1900px;margin:0 auto;padding:10px 0 4px;}
+.score-wrap .analysis-controls .analysis-intro{margin:0 0 8px;padding:0 10px;}
+.score-wrap .analysis-controls .tools{margin:10px 10px 4px;padding:8px 10px;border:1px solid #e3e8ed;border-radius:9px;background:#fbfcfd;}
+.score-wrap .analysis-controls .analysis-grid{margin:0 auto;}
+.score-wrap .analysis-controls .bracket-instructions{margin:8px 10px 6px;}
+.score-wrap .analysis-controls .bracket-tool{margin-left:10px;}
+.score-wrap .analysis-controls .key-row{margin:8px 10px 10px;width:calc(100% - 20px);}
+.score-wrap .analysis-controls .bracket-bar{margin:0 auto 4px;}
+
+/* Fit the complete seven-chord score and its aligned analysis rows in the panel. */
+.score-wrap{overflow-x:hidden!important;width:100%;}
+.score-wrap>svg{width:100%!important;max-width:100%!important;height:auto!important;}
+.score-wrap .analysis-controls{width:100%!important;min-width:0!important;margin:0 auto;}
+.score-wrap .analysis-grid{width:100%!important;min-width:0!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;}
+.score-wrap .analysis-controls .analysis-grid{width:100%!important;min-width:0!important;}
+.score-wrap .bracket-bar{width:100%!important;min-width:0!important;}
+.score-wrap .analysis-controls .key-row{width:calc(100% - 20px)!important;}
+.score-wrap .chord-card{min-width:0!important;padding-left:5px;padding-right:5px;}
+.score-wrap .rn-input{font-size:clamp(.82rem,1.5vw,1.12rem);padding:8px 2px;}
+
+/* Keep every student answer field at the same text size. */
+.rn-input, #secondary-key, .pivot-input {
+  font: inherit;
+  font-size: 1rem !important;
+  line-height: 1.25;
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topline"><div class="eyebrow">Harmonic function · Listening & analysis</div><div class="pill">2 randomized progressions</div></div>
+  <header class="hero"><h1>Tonicization or Modulation?</h1><p>Study the progression, decide whether it tonicizes a secondary key or modulates to a new key, then complete the Roman numeral analysis.</p></header>
+
+  <section class="panel" aria-labelledby="progression-title">
+    <div class="panel-head"><div><h2 id="progression-title">Seven-chord progression</h2><div class="sub">Read from left to right. The bass and upper voices are shown on a grand staff.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pill" id="exercise-pill">Progression 1/2</span></div></div>
+    <div class="classification" id="classification">
+      <button class="choice" data-answer="Tonicization"><strong>Tonicization</strong><span>A secondary key is emphasized without replacing the home key.</span></button>
+      <button class="choice" data-answer="Modulation"><strong>Modulation</strong><span>The music establishes a new key as its tonal center.</span></button>
+    </div>
+    <div id="classification-feedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="score-wrap" id="score"><div class="score-loading">Loading musical notation…</div></div>
+
+    <div class="analysis-controls hidden" id="analysis-controls">
+    <p class="analysis-intro">Select a field before using a formatting button. You can also type directly into each field.</p>
+
+    <div class="analysis-grid" id="analysis-grid">
+      <div class="chord-card" data-chord="0"><div class="chord-number">Chord 1</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 1" placeholder="e.g. I" autocomplete="off"><span class="field-result" id="rn-result-1" aria-live="polite"></span></div></div>
+      <div class="chord-card" data-chord="1"><div class="chord-number">Chord 2</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 2" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-2" aria-live="polite"></span></div></div>
+      <div class="chord-card" data-chord="2"><div class="chord-number">Chord 3</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 3" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-3" aria-live="polite"></span></div></div>
+      <div class="chord-card" data-chord="3"><div class="chord-number">Chord 4</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 4" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-4" aria-live="polite"></span></div>
+        <div class="pivot-answer-fields hidden" id="pivot-answer-fields">
+          <label for="new-key-answer">New key</label>
+          <div class="field-entry"><input class="pivot-input" id="new-key-answer" type="text" placeholder="e.g. D minor" autocomplete="off"><span class="field-result" id="new-key-result" aria-live="polite"></span></div>
+          <label for="pivot-rn-answer">Roman numeral in new key</label>
+          <div class="field-entry"><input class="pivot-input" id="pivot-rn-answer" type="text" placeholder="e.g. i⁶" autocomplete="off"><span class="field-result" id="pivot-rn-result" aria-live="polite"></span></div>
+        </div>
+      </div>
+      <div class="chord-card" data-chord="4"><div class="chord-number">Chord 5</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 5" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-5" aria-live="polite"></span></div></div>
+      <div class="chord-card" data-chord="5"><div class="chord-number">Chord 6</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 6" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-6" aria-live="polite"></span></div></div>
+      <div class="chord-card" data-chord="6"><div class="chord-number">Chord 7</div><div class="field-entry"><input class="rn-input" aria-label="Roman numeral for chord 7" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="rn-result-7" aria-live="polite"></span></div></div>
+    </div>
+    <div class="tools" aria-label="Roman numeral formatting tools">
+      <span class="tool-label">FIGURED BASS</span>
+      <button class="tool-btn" data-insert="⁶" title="Insert figured-bass 6">⁶</button>
+      <button class="tool-btn" data-insert="⁶⁴" title="Insert figured-bass 6-4">⁶⁴</button>
+      <button class="tool-btn" data-insert="⁷" title="Insert figured-bass 7">7</button>
+      <button class="tool-btn" data-insert="⁶₅" title="Insert figured-bass 6-5">⁶₅</button>
+      <button class="tool-btn" data-insert="⁴₃" title="Insert figured-bass 4-3">⁴₃</button>
+      <button class="tool-btn" data-insert="⁴₂" title="Insert figured-bass 4-2">⁴₂</button>
+      <button class="tool-btn" data-insert="²" title="Insert figured-bass 2">²</button>
+      <span class="tool-label" style="margin-left:8px">QUALITY</span>
+      <button class="tool-btn" data-insert="°" title="Insert diminished symbol">°</button>
+      <button class="tool-btn" data-insert="ø" title="Insert half-diminished symbol">ø</button>
+    </div>
+    <div class="bracket-instructions">Drag a bracket onto a chord (or click the bracket, then a chord) to place it. Resize the secondary-key bracket with its handles. A pivot-chord bracket marks one chord. The selected chord(s) will be highlighted.</div>
+    <div class="bracket-tools-row">
+      <button class="bracket-tool" id="bracket-tool" draggable="true"><span class="bracket-glyph">⏞</span> Secondary-key bracket</button>
+      <button class="bracket-tool hidden" id="pivot-bracket-tool" draggable="true"><span class="bracket-glyph">⌒</span> Pivot-chord bracket</button>
+      <button class="plain-btn" id="clear-bracket">Clear secondary bracket</button>
+      <button class="plain-btn hidden" id="clear-pivot-bracket">Clear pivot bracket</button>
+    </div>
+    <div class="bracket-bar" id="bracket-bar" aria-label="Secondary-key bracket"><span class="bracket-line" aria-hidden="true"></span><span class="bracket-handle left" data-handle="left" role="slider" tabindex="0" aria-label="Move bracket start"></span><span class="bracket-handle right" data-handle="right" role="slider" tabindex="0" aria-label="Move bracket end"></span></div>
+    <div class="bracket-bar pivot-bracket-bar" id="pivot-bracket-bar" aria-label="Pivot-chord bracket"></div>
+    <div class="key-row hidden" id="secondary-key-row"><label for="secondary-key">Secondary key (Roman numeral):</label><div class="key-entry"><input id="secondary-key" type="text" placeholder="Roman numeral" autocomplete="off"><span class="field-result" id="secondary-key-result" aria-live="polite"></span></div><span class="sub">Enter the Roman numeral of the tonicized key.</span></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="analysis-panel" aria-labelledby="analysis-title">
+    <div class="panel-head"><div><h2 id="analysis-title">Roman numeral analysis</h2><div class="sub">Enter one Roman numeral for each chord. Use the formatting tools to add figured bass and chord-quality symbols.</div></div><span class="pill">7 chord labels</span></div>
+    <div class="analysis-actions"><button class="primary" id="grade-analysis">Check analysis</button><button class="secondary-btn" id="clear-analysis">Clear analysis</button><button class="secondary-btn" id="new-progression">New progression</button></div>
+    <div class="status" id="analysis-status" aria-live="polite"></div>
+  </section>
+  <p class="note">Teacher note: prompts are randomly selected from the five supplied progressions.</p>
+</main>
+<script>
+const exerciseBank = [
+ {
+  id:1, answer:'Tonicization', secondaryKey:'ii',
+  explanation:'The progression tonicizes ii before returning to V.',
+  bracketStart:2, bracketEnds:[3,4],
+  progression:[
+   {bass:['c',3],upper:[['g',4],['c',5],['e',5]]},
+   {bass:['d',3],upper:[['g',4],['b',4],['d',5]]},
+   {bass:['g',3],upper:[['g',4],['b',4,'f'],['e',5]]},
+   {bass:['g',3],upper:[['e',4],['a',4],['c',5,'s']]},
+   {bass:['f',3],upper:[['f',4],['a',4],['d',5]]},
+   {bass:['d',3],upper:[['f',4],['a',4],['c',5]]},
+   {bass:['g',3],upper:[['d',4],['g',4],['b',4]]}
+  ],
+  expected:[
+   ['I'],['V64'],['ii°6','iio6'],['V42'],['i6','ii6'],['ii7'],['V']
+  ]
+ },
+ {
+  id:2, answer:'Tonicization', secondaryKey:'iii',
+  explanation:'The progression tonicizes iii before returning to the predominant and dominant harmony.',
+  bracketStart:1, bracketEnds:[2,3],
+  progression:[
+   {bass:['c',3],upper:[['g',4],['c',5],['e',5]]},
+   {bass:['a',2],upper:[['a',4],['c',5],['f',5,'s']]},
+   {bass:['f',2,'s'],upper:[['a',4],['b',4],['d',5,'s']]},
+   {bass:['g',2],upper:[['g',4],['b',4],['e',5]]},
+   {bass:['a',2],upper:[['e',4],['a',4],['c',5]]},
+   {bass:['f',2],upper:[['f',4],['a',4],['d',5]]},
+   {bass:['g',2],upper:[['d',4],['g',4],['b',4]]}
+  ],
+  expected:[
+   ['I'],['ii°6','iio6'],['V43'],['i6','i6inniii'],['vi'],['ii6'],['V']
+  ]
+ },
+ {
+  id:3, answer:'Tonicization', secondaryKey:'IV',
+  explanation:'The progression tonicizes IV before returning to V.',
+  bracketStart:3, bracketEnds:[4],
+  progression:[
+   {bass:['c',3],upper:[['e',4],['g',4],['c',5]]},
+   {bass:['b',2],upper:[['d',4],['g',4],['d',5]]},
+   {bass:['c',3],upper:[['e',4],['g',4],['c',5]]},
+   {bass:['g',3],upper:[['d',4],['g',4],['b',4,'f']]},
+   {bass:['e',3],upper:[['c',4],['g',4],['b',4,'f']]},
+   {bass:['f',3],upper:[['c',4],['f',4],['a',4]]},
+   {bass:['g',3],upper:[['b',3],['d',4],['g',4]]}
+  ],
+  expected:[
+   ['I'],['V6'],['I'],['ii'],['V65'],['IinIV','IV'],['V']
+  ]
+ },
+ {
+  id:4, answer:'Modulation',
+  explanation:'The progression pivots from C major to D minor, then establishes D minor as the new key.',
+  newKey:'D minor', pivotChordIndices:[3], pivotRNs:{3:'i6'},
+  progression:[
+   {bass:['c',3],upper:[['g',4],['c',5],['e',5]]},
+   {bass:['b',2],upper:[['g',4],['d',5],['f',5]]},
+   {bass:['a',2],upper:[['a',4],['c',5],['e',5]]},
+   {bass:['f',2],upper:[['a',4],['d',5],['f',5]]},
+   {bass:['g',2],upper:[['b',4,'f'],['d',5],['e',5]]},
+   {bass:['a',2],upper:[['g',4],['c',5,'s'],['e',5]]},
+   {bass:['d',3],upper:[['f',4],['a',4],['d',5]]}
+  ],
+  expected:[
+   ['I'],['V65'],['vi'],['ii6'],['iiø65'],['V7'],['i']
+  ]
+ },
+ {
+  id:5, answer:'Modulation',
+  explanation:'The progression pivots from C major to E minor. Either chord 3 or chord 4 can serve as the pivot; after the chosen pivot, analyze subsequent chords in E minor.',
+  newKey:'E minor', pivotChordIndices:[2,3], pivotRNs:{2:'VI',3:'iv'},
+  progression:[
+   {bass:['c',3],upper:[['c',4],['e',4],['g',4]]},
+   {bass:['b',2],upper:[['d',4],['f',4],['g',4]]},
+   {bass:['c',3],upper:[['c',4],['e',4],['g',4]]},
+   {bass:['a',3],upper:[['c',4],['e',4],['a',4]]},
+   {bass:['b',2],upper:[['b',3],['e',4],['g',4]]},
+   {bass:['b',2],upper:[['a',3],['d',4,'s'],['f',4,'s']]},
+   {bass:['e',3],upper:[['g',3],['b',3],['e',4]]}
+  ],
+  expected:[
+   ['I'],['V65'],['I'],['vi'],['i64'],['V7'],['i']
+  ]
+ }
+];
+// Each progression has its own instructor-approved transposition list.
+// F-sharp and G-flat remain distinct spellings; the supplied lists omit F-sharp.
+const majorKeys = [
+ {label:'C major',tonic:'c',semitones:0,scale:['c','d','e','f','g','a','b'],sig:{},meiSig:'0'},
+ {label:'C-sharp major',tonic:'c',semitones:1,scale:['c','d','e','f','g','a','b'],sig:{c:1,d:1,e:1,f:1,g:1,a:1,b:1},meiSig:'7s'},
+ {label:'D-flat major',tonic:'d',semitones:1,scale:['d','e','f','g','a','b','c'],sig:{b:-1,e:-1,a:-1,d:-1,g:-1},meiSig:'5f'},
+ {label:'D major',tonic:'d',semitones:2,scale:['d','e','f','g','a','b','c'],sig:{f:1,c:1},meiSig:'2s'},
+ {label:'E-flat major',tonic:'e',semitones:3,scale:['e','f','g','a','b','c','d'],sig:{b:-1,e:-1,a:-1},meiSig:'3f'},
+ {label:'E major',tonic:'e',semitones:4,scale:['e','f','g','a','b','c','d'],sig:{f:1,c:1,g:1,d:1},meiSig:'4s'},
+ {label:'F major',tonic:'f',semitones:5,scale:['f','g','a','b','c','d','e'],sig:{b:-1},meiSig:'1f'},
+ {label:'F-sharp major',tonic:'f',semitones:6,scale:['f','g','a','b','c','d','e'],sig:{f:1,c:1,g:1,d:1,a:1,e:1},meiSig:'6s'},
+ {label:'G-flat major',tonic:'g',semitones:-6,scale:['g','a','b','c','d','e','f'],sig:{b:-1,e:-1,a:-1,d:-1,g:-1,c:-1},meiSig:'6f'},
+ {label:'G major',tonic:'g',semitones:-5,scale:['g','a','b','c','d','e','f'],sig:{f:1},meiSig:'1s'},
+ {label:'A-flat major',tonic:'a',semitones:-4,scale:['a','b','c','d','e','f','g'],sig:{b:-1,e:-1,a:-1,d:-1},meiSig:'4f'},
+ {label:'A major',tonic:'a',semitones:-3,scale:['a','b','c','d','e','f','g'],sig:{f:1,c:1,g:1},meiSig:'3s'},
+ {label:'B-flat major',tonic:'b',semitones:-2,scale:['b','c','d','e','f','g','a'],sig:{b:-1,e:-1},meiSig:'2f'},
+ {label:'B major',tonic:'b',semitones:-1,scale:['b','c','d','e','f','g','a'],sig:{f:1,c:1,g:1,d:1,a:1},meiSig:'5s'}
+];
+const allowedKeysByExercise = {
+  1:['C major','D-flat major','D major','E-flat major','E major','F major','G-flat major','G major','A-flat major','A major','B-flat major','B major'],
+  2:['C major','D-flat major','E-flat major','F major','G-flat major','G major','A-flat major','B-flat major'],
+  3:['C major','C-sharp major','D-flat major','D major','E-flat major','E major','F major','F-sharp major','G-flat major','G major','A-flat major','A major','B-flat major','B major'],
+  4:['C major','D-flat major','D major','E-flat major','E major','F major','G-flat major','G major','A-flat major','A major','B-flat major','B major'],
+  5:['C major','D-flat major','D major','E-flat major','F major','G major','A-flat major','A major','B-flat major']
+};
+const letterNaturalPitch={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
+const sourceLetters=['c','d','e','f','g','a','b'];
+const modulationNewKeys = {
+ 4:{
+  'C major':'D minor','D-flat major':'E-flat minor','D major':'E minor',
+  'E-flat major':'F minor','E major':'F-sharp minor','F major':'G minor',
+  'G-flat major':'A-flat minor','G major':'A minor','A-flat major':'B-flat minor',
+  'A major':'B minor','B-flat major':'C minor','B major':'C-sharp minor'
+ },
+ 5:{
+  'C major':'E minor','D-flat major':'F minor','D major':'F-sharp minor',
+  'E-flat major':'G minor','F major':'A minor','G major':'B minor',
+  'A-flat major':'C minor','A major':'C-sharp minor','B-flat major':'D minor'
+ }
+};
+function expectedNewKey(exercise,key){
+ return exercise.answer==='Modulation' ? (modulationNewKeys[exercise.id]?.[key.label]||exercise.newKey||'') : '';
+}
+function chooseRandomKey(exercise,previous=null){
+ const allowedNames=allowedKeysByExercise[exercise.id]||['C major'];
+ let choices=majorKeys.filter(k=>allowedNames.includes(k.label)&&k!==previous);
+ if(!choices.length) choices=majorKeys.filter(k=>allowedNames.includes(k.label));
+ return choices[Math.floor(Math.random()*choices.length)];
+}
+function transposeNote(note,key){
+ const [sourceLetter,sourceOctave,sourceAccidental]=note;
+ const degree=sourceLetters.indexOf(sourceLetter);
+ const targetLetter=key.scale[degree];
+ const sourceAlteration=sourceAccidental==='f'?-1:sourceAccidental==='s'?1:0;
+ const signatureAlteration=key.sig[targetLetter]||0;
+ const totalAlteration=signatureAlteration+sourceAlteration;
+ const sourceMidi=(sourceOctave+1)*12+letterNaturalPitch[sourceLetter]+sourceAlteration;
+ const targetMidi=sourceMidi+key.semitones;
+ const targetOctave=Math.floor((targetMidi-letterNaturalPitch[targetLetter]-totalAlteration)/12)-1;
+ let accidental;
+ if(totalAlteration!==signatureAlteration){
+  accidental=totalAlteration===0?'n':totalAlteration===1?'s':totalAlteration===-1?'f':totalAlteration===2?'ss':'ff';
+ }
+ return accidental?[targetLetter,targetOctave,accidental]:[targetLetter,targetOctave];
+}
+function transposeProgression(source,key){
+ return source.map(ch=>({bass:transposeNote(ch.bass,key),upper:ch.upper.map(note=>transposeNote(note,key))}));
+}
+let activeExercise=exerciseBank[Math.floor(Math.random()*exerciseBank.length)];
+let activeKey=chooseRandomKey(activeExercise);
+function updateExerciseSpecificUI(){
+ const isModulation=activeExercise.answer==='Modulation';
+ document.getElementById('pivot-bracket-tool').classList.toggle('hidden',!isModulation);
+ document.getElementById('clear-pivot-bracket').classList.toggle('hidden',!isModulation);
+ document.getElementById('pivot-answer-fields').classList.add('hidden');
+ if(typeof cards!=='undefined')cards.forEach((card,i)=>{card.style.display=i<activeExercise.progression.length?'':'none';});
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const pill=document.getElementById('exercise-pill');
+ if(pill)pill.textContent=`Progression ${activeExercise.id} / ${exerciseBank.length}`;
+ updateExerciseSpecificUI();
+});
+let progression=transposeProgression(activeExercise.progression,activeKey);
+let correctAnswer=activeExercise.answer;
+let correctSecondaryKey=activeExercise.secondaryKey||'';
+let answerExplanation=activeExercise.explanation;
+let expectedRomanNumerals=activeExercise.expected;
+let correctNewKey=expectedNewKey(activeExercise,activeKey);
+let correctPivotRN=activeExercise.pivotRNs?.[activeExercise.pivotChordIndices?.[0]]||'';
+function makeMEI(){
+  const measures = progression.map((ch,i)=>{
+    const meiAccid = p => p[2] ? ` accid="${p[2]}"` : '';
+    const upper = ch.upper.map(p=>`<note pname="${p[0]}" oct="${p[1]}"${meiAccid(p)} dur="1"/>`).join('');
+    const bass = `<note pname="${ch.bass[0]}" oct="${ch.bass[1]}"${meiAccid(ch.bass)} dur="1"/>`;
+    return `<measure n="${i+1}"><staff n="1"><layer n="1"><chord>${upper}</chord></layer></staff><staff n="2"><layer n="1">${bass}</layer></staff></measure>`;
+  }).join('');
+  return `<?xml version="1.0" encoding="UTF-8"?><mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0"><meiHead><fileDesc><titleStmt><title>Tonicization or Modulation</title></titleStmt><pubStmt><p>Practice exercise</p></pubStmt></fileDesc></meiHead><music><body><mdiv><score><scoreDef meter.count="4" meter.unit="4"><staffGrp symbol="brace" barthru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2" key.sig="${activeKey.meiSig}" key.mode="major"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4" key.sig="${activeKey.meiSig}" key.mode="major"/></staffGrp></scoreDef><section>${measures}</section></score></mdiv></body></music></mei>`;
+}
+function renderScore(){
+ const host=document.getElementById('score');
+ // Preserve this node before replacing the score markup. After the first render,
+ // the analysis controls live inside #score; reading them after innerHTML would
+ // lose the node when a new progression is generated.
+ const controls=document.getElementById('analysis-controls');
+ try{
+  if(!window.verovio || !verovio.toolkit){
+   host.innerHTML='<div class="score-loading">Notation library could not be loaded. Check your internet connection and reload.</div>';
+   if(controls) host.appendChild(controls);
+   return;
+  }
+  const tk=new verovio.toolkit();
+  tk.setOptions({pageWidth:1900,pageHeight:600,scale:38,adjustPageHeight:true,breaks:'none',spacingLinear:0.35,spacingNonLinear:0.6,header:'none',footer:'none',svgViewBox:true});
+  const mei=makeMEI();
+  tk.loadData(mei);
+  const svg=tk.renderToSVG(1,{});
+  if(!svg) throw new Error('Verovio returned an empty SVG');
+  host.innerHTML=svg;
+  // Keep the analysis toolbar, Roman-numeral row, bracket, and secondary-key field
+  // directly beneath the notation in the same horizontally scrollable frame.
+  if(controls) host.appendChild(controls);
+ }catch(e){
+  host.innerHTML='<div class="score-loading">The notation could not be rendered. Please try a new progression or reload the page.</div>';
+  if(controls) host.appendChild(controls);
+  console.error('Progression rendering failed:',e);
+ }
+}
+if(window.verovio && verovio.module){verovio.module.onRuntimeInitialized=renderScore;}else{window.addEventListener('load',()=>setTimeout(renderScore,800));}
+
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ const chosen=btn.dataset.answer; const correct=chosen===correctAnswer;
+ document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.answer===correctAnswer)b.classList.add('correct');else if(b===btn)b.classList.add('incorrect');});
+ const fb=document.getElementById('classification-feedback');fb.className='feedback '+(correct?'good':'bad');
+ fb.innerHTML=`<strong>${correct?'Correct!':'Not quite.'} ${correctAnswer}.</strong><span>${answerExplanation}</span>`;
+ document.getElementById('analysis-panel').classList.remove('hidden');
+ document.getElementById('analysis-controls').classList.remove('hidden');
+ document.getElementById('analysis-panel').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+
+let focusedInput=null;
+const formattingFields=[...document.querySelectorAll('.rn-input, #secondary-key, .pivot-input')];
+formattingFields.forEach(input=>{
+ input.addEventListener('focus',()=>focusedInput=input);
+ input.addEventListener('click',()=>focusedInput=input);
+ input.addEventListener('select',()=>focusedInput=input);
+});
+document.querySelectorAll('[data-insert]').forEach(btn=>{
+ btn.addEventListener('mousedown',e=>e.preventDefault());
+ btn.addEventListener('click',()=>{
+  if(!focusedInput){focusedInput=document.querySelector('.rn-input');focusedInput.focus();}
+  const start=focusedInput.selectionStart??focusedInput.value.length;
+  const end=focusedInput.selectionEnd??start;
+  focusedInput.setRangeText(btn.dataset.insert,start,end,'end');
+  focusedInput.dispatchEvent(new Event('input',{bubbles:true}));
+  focusedInput.focus();
+ });
+});
+
+let bracketMode=false, bracketStart=null, bracketEnd=null;
+let pivotBracketMode=false, pivotChordIndex=null;
+const bracketTool=document.getElementById('bracket-tool');
+const pivotBracketTool=document.getElementById('pivot-bracket-tool');
+bracketTool.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','secondary-bracket');e.dataTransfer.effectAllowed='copy';});
+bracketTool.addEventListener('click',()=>{bracketMode=true;pivotBracketMode=false;bracketStart=null;bracketEnd=null;document.getElementById('analysis-status').textContent='Secondary-key bracket ready: click the first chord, then resize the handles.';});
+pivotBracketTool.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','pivot-bracket');e.dataTransfer.effectAllowed='copy';});
+pivotBracketTool.addEventListener('click',()=>{pivotBracketMode=true;bracketMode=false;pivotChordIndex=null;document.getElementById('analysis-status').textContent='Pivot-chord bracket ready: click the pivot chord.';});
+const cards=[...document.querySelectorAll('.chord-card')];
+cards.forEach(card=>{
+ card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('drop-target');});
+ card.addEventListener('dragleave',()=>card.classList.remove('drop-target'));
+ card.addEventListener('drop',e=>{
+  e.preventDefault();card.classList.remove('drop-target');
+  const type=e.dataTransfer.getData('text/plain'),idx=Number(card.dataset.chord);
+  if(type==='secondary-bracket')placeBracket(idx);
+  if(type==='pivot-bracket')placePivotBracket(idx);
+ });
+ card.addEventListener('click',e=>{
+  if(e.target.closest('input,button'))return;
+  const idx=Number(card.dataset.chord);
+  if(bracketMode)placeBracket(idx);
+  else if(pivotBracketMode)placePivotBracket(idx);
+ });
+});
+function placeBracket(index){
+ bracketStart=index;bracketEnd=index;
+ cards.forEach((c,i)=>c.classList.toggle('secondary',i===index));
+ document.getElementById('secondary-key-row').classList.remove('hidden');
+ const bar=document.getElementById('bracket-bar');bar.classList.add('visible');
+ updateBracketDisplay();bracketMode=false;
+ document.getElementById('analysis-status').textContent=`Secondary-key bracket placed on chord ${index+1}. Drag either handle to extend or shorten the passage.`;
+}
+function applyBracketRange(){
+ cards.forEach((c,i)=>c.classList.toggle('secondary',i>=bracketStart&&i<=bracketEnd));
+ updateBracketDisplay();
+}
+function updateBracketDisplay(){
+ if(bracketStart===null||bracketEnd===null)return;
+ const bar=document.getElementById('bracket-bar');
+ const first=cards[bracketStart],last=cards[bracketEnd];
+ const barRect=bar.getBoundingClientRect(),firstRect=first.getBoundingClientRect(),lastRect=last.getBoundingClientRect();
+ const left=firstRect.left-barRect.left,right=lastRect.right-barRect.left;
+ bar.style.setProperty('--bracket-left',left+'px');
+ bar.style.setProperty('--bracket-width',Math.max(0,right-left)+'px');
+ bar.querySelector('.bracket-handle.left').style.setProperty('--handle-x',left+'px');
+ bar.querySelector('.bracket-handle.right').style.setProperty('--handle-x',right+'px');
+}
+function placePivotBracket(index){
+ pivotChordIndex=index;
+ cards.forEach((c,i)=>c.classList.toggle('pivot',i===index));
+ const fields=document.getElementById('pivot-answer-fields');
+ cards[index].appendChild(fields);
+ fields.classList.remove('hidden');
+ const bar=document.getElementById('pivot-bracket-bar');bar.classList.add('visible');
+ updatePivotBracketDisplay();pivotBracketMode=false;
+ document.getElementById('analysis-status').textContent=`Pivot-chord bracket placed on chord ${index+1}.`;
+}
+function updatePivotBracketDisplay(){
+ if(pivotChordIndex===null)return;
+ const bar=document.getElementById('pivot-bracket-bar'),card=cards[pivotChordIndex];
+ const barRect=bar.getBoundingClientRect(),cardRect=card.getBoundingClientRect();
+ const left=cardRect.left-barRect.left,right=cardRect.right-barRect.left;
+ bar.style.setProperty('--bracket-left',left+'px');
+ bar.style.setProperty('--bracket-width',Math.max(0,right-left)+'px');
+}
+let resizingHandle=null;
+const bracketHandles=[...document.querySelectorAll('#bracket-bar .bracket-handle')];
+function nearestChordIndex(clientX){
+ let best=0,bestDistance=Infinity;
+ cards.forEach((card,i)=>{
+  if(card.style.display==='none')return;
+  const r=card.getBoundingClientRect(),center=r.left+r.width/2,d=Math.abs(clientX-center);
+  if(d<bestDistance){bestDistance=d;best=i;}
+ });
+ return best;
+}
+bracketHandles.forEach(handle=>{
+ handle.addEventListener('pointerdown',e=>{
+  if(bracketStart===null||bracketEnd===null)return;
+  resizingHandle=handle.dataset.handle;handle.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(!resizingHandle)return;
+  const idx=nearestChordIndex(e.clientX);
+  if(resizingHandle==='left')bracketStart=Math.min(idx,bracketEnd);
+  else bracketEnd=Math.max(idx,bracketStart);
+  applyBracketRange();
+ });
+ const stop=()=>{
+  if(resizingHandle!==null){resizingHandle=null;document.getElementById('analysis-status').textContent=`Secondary-key passage resized: chords ${bracketStart+1}–${bracketEnd+1}.`;}
+ };
+ handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);
+ handle.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||bracketStart===null||bracketEnd===null)return;
+  e.preventDefault();const delta=e.key==='ArrowLeft'?-1:1;
+  if(handle.dataset.handle==='left')bracketStart=Math.max(0,Math.min(bracketEnd,bracketStart+delta));
+  else bracketEnd=Math.min(cards.length-1,Math.max(bracketStart,bracketEnd+delta));
+  applyBracketRange();
+  document.getElementById('analysis-status').textContent=`Secondary-key passage: chords ${bracketStart+1}–${bracketEnd+1}.`;
+ });
+});
+window.addEventListener('resize',()=>{if(bracketStart!==null)updateBracketDisplay();if(pivotChordIndex!==null)updatePivotBracketDisplay();});
+document.getElementById('clear-bracket').addEventListener('click',()=>{
+ bracketMode=false;bracketStart=null;bracketEnd=null;cards.forEach(c=>c.classList.remove('secondary'));
+ document.getElementById('secondary-key-row').classList.add('hidden');document.getElementById('secondary-key').value='';
+ const bar=document.getElementById('bracket-bar');bar.classList.remove('visible','bracket-correct','bracket-incorrect');
+ bar.style.removeProperty('--bracket-left');bar.style.removeProperty('--bracket-width');
+ document.getElementById('analysis-status').textContent='Secondary-key bracket cleared.';
+});
+document.getElementById('clear-pivot-bracket').addEventListener('click',()=>{
+ pivotBracketMode=false;pivotChordIndex=null;cards.forEach(c=>c.classList.remove('pivot'));
+ const pivotFields=document.getElementById('pivot-answer-fields');
+ cards[3].appendChild(pivotFields);
+ pivotFields.classList.add('hidden');
+ document.getElementById('new-key-answer').value='';document.getElementById('pivot-rn-answer').value='';
+ ['new-key-answer','pivot-rn-answer'].forEach(id=>{const input=document.getElementById(id);input.classList.remove('mark-correct','mark-incorrect');});
+ ['new-key-result','pivot-rn-result'].forEach(id=>{const marker=document.getElementById(id);marker.className='field-result';marker.textContent='';marker.removeAttribute('aria-label');});
+ const bar=document.getElementById('pivot-bracket-bar');bar.classList.remove('visible','bracket-correct','bracket-incorrect');
+ bar.style.removeProperty('--bracket-left');bar.style.removeProperty('--bracket-width');
+ document.getElementById('analysis-status').textContent='Pivot-chord bracket cleared.';
+});
+
+document.getElementById('clear-bracket').addEventListener('click',()=>{
+ bracketMode=false;bracketStart=null;bracketEnd=null;cards.forEach(c=>c.classList.remove('secondary'));document.getElementById('secondary-key-row').classList.add('hidden');document.getElementById('secondary-key').value='';document.getElementById('bracket-bar').classList.remove('visible');document.getElementById('bracket-bar').style.removeProperty('--bracket-left');document.getElementById('bracket-bar').style.removeProperty('--bracket-width');document.getElementById('analysis-status').textContent='Secondary-key bracket cleared.';
+});
+// Roman-numeral grading uses the answer key for the currently selected progression.
+function normalizeRN(value){
+ return (value||'').trim()
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,ch=>({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'}[ch]))
+  .replace(/[₀₁₂₃₄₅₆₇₈₉]/g,ch=>({'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'}[ch]))
+  .replace(/[\s{}]/g,'').replace(/in/gi,'/').replace(/-/g,'').replace(/o/g,'°');
+}
+function showFieldResult(input, marker, correct){
+ input.classList.toggle('mark-correct',correct);
+ input.classList.toggle('mark-incorrect',!correct);
+ marker.className='field-result '+(correct?'correct':'incorrect');
+ marker.textContent=correct?'✓':'×';
+ marker.setAttribute('aria-label',correct?'Correct':'Incorrect');
+}
+document.getElementById('grade-analysis').addEventListener('click',()=>{
+ const keyInput=document.getElementById('secondary-key');
+ const keyCorrect=normalizeRN(keyInput.value).toUpperCase()===normalizeRN(correctSecondaryKey).toUpperCase();
+ if(activeExercise.answer==='Tonicization')showFieldResult(keyInput,document.getElementById('secondary-key-result'),keyCorrect);
+ const bracketCorrect=activeExercise.answer==='Tonicization' && bracketStart===activeExercise.bracketStart && activeExercise.bracketEnds.includes(bracketEnd);
+ const bar=document.getElementById('bracket-bar');
+ if(activeExercise.answer==='Tonicization'){
+  bar.classList.toggle('bracket-correct',bracketCorrect);bar.classList.toggle('bracket-incorrect',!bracketCorrect);
+ }
+ const pivotCorrect=activeExercise.answer==='Modulation' && activeExercise.pivotChordIndices.includes(pivotChordIndex);
+ const pivotBar=document.getElementById('pivot-bracket-bar');
+ if(activeExercise.answer==='Modulation'){
+  pivotBar.classList.toggle('bracket-correct',pivotCorrect);pivotBar.classList.toggle('bracket-incorrect',!pivotCorrect);
+ }
+ const inputs=[...document.querySelectorAll('.rn-input')];
+ inputs.forEach((input,i)=>{
+  if(i>=activeExercise.progression.length)return;
+  const answer=normalizeRN(input.value);
+  const accepted=expectedRomanNumerals[i].map(normalizeRN);
+  let correct=accepted.some(candidate=>candidate.toUpperCase()===answer.toUpperCase());
+  if(activeExercise.id===3 && (i===3 || i===4)){
+   const requiredAnswer=i===3?'ii':'V65';
+   correct=answer.toUpperCase()===normalizeRN(requiredAnswer).toUpperCase() && bracketCorrect && keyCorrect;
+  }
+  if(activeExercise.answer==='Modulation' && activeExercise.id===5){
+   const dynamicExpected = i===3 && pivotChordIndex===2 ? 'iv' : accepted[0];
+   correct=!!pivotChordIndex || i<2 ? answer.toUpperCase()===normalizeRN(dynamicExpected).toUpperCase() : false;
+  }
+  const card=cards[i];
+  card.classList.toggle('answer-correct',correct);card.classList.toggle('answer-incorrect',!correct);
+  showFieldResult(input,document.getElementById(`rn-result-${i+1}`),correct);
+ });
+ if(activeExercise.answer==='Modulation'){
+  const newKeyInput=document.getElementById('new-key-answer');
+  const enteredKey=(newKeyInput.value||'').trim().replace(/\s+/g,' ').toLowerCase();
+  const expectedKey=(correctNewKey||'').trim().replace(/\s+/g,' ').toLowerCase();
+  const newKeyCorrect=enteredKey===expectedKey;
+  showFieldResult(newKeyInput,document.getElementById('new-key-result'),newKeyCorrect);
+  const pivotRNInput=document.getElementById('pivot-rn-answer');
+  const expectedPivotRN=activeExercise.pivotRNs?.[pivotChordIndex]||'';
+  const pivotRNCorrect=!!expectedPivotRN && normalizeRN(pivotRNInput.value).toUpperCase()===normalizeRN(expectedPivotRN).toUpperCase() && pivotCorrect && newKeyCorrect;
+  showFieldResult(pivotRNInput,document.getElementById('pivot-rn-result'),pivotRNCorrect);
+ }
+ document.getElementById('analysis-status').textContent='';
+});
+
+document.getElementById('clear-analysis').addEventListener('click',()=>{
+ document.querySelectorAll('.rn-input').forEach((input,i)=>{input.value='';input.classList.remove('mark-correct','mark-incorrect');const marker=document.getElementById(`rn-result-${i+1}`);marker.className='field-result';marker.textContent='';marker.removeAttribute('aria-label');});
+ const key=document.getElementById('secondary-key');key.value='';key.classList.remove('mark-correct','mark-incorrect');
+ const keyMarker=document.getElementById('secondary-key-result');keyMarker.className='field-result';keyMarker.textContent='';keyMarker.removeAttribute('aria-label');
+ ['new-key-answer','pivot-rn-answer'].forEach(id=>{const input=document.getElementById(id);input.value='';input.classList.remove('mark-correct','mark-incorrect');});
+ ['new-key-result','pivot-rn-result'].forEach(id=>{const marker=document.getElementById(id);marker.className='field-result';marker.textContent='';marker.removeAttribute('aria-label');});
+ document.querySelectorAll('.chord-card').forEach(c=>c.classList.remove('answer-correct','answer-incorrect'));
+ document.getElementById('bracket-bar').classList.remove('bracket-correct','bracket-incorrect');
+ document.getElementById('pivot-bracket-bar').classList.remove('bracket-correct','bracket-incorrect');
+ document.getElementById('analysis-status').textContent='';
+});
+function resetExerciseUI(){
+ document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('correct','incorrect');});
+ document.getElementById('classification-feedback').className='feedback hidden';
+ document.getElementById('analysis-panel').classList.add('hidden');
+ document.getElementById('clear-analysis').click();
+ document.getElementById('clear-bracket').click();
+ document.getElementById('clear-pivot-bracket').click();
+}
+document.getElementById('new-progression').addEventListener('click',()=>{
+ resetExerciseUI();
+ activeExercise=exerciseBank[Math.floor(Math.random()*exerciseBank.length)];
+ const previousKey=activeKey;
+ activeKey=chooseRandomKey(activeExercise,previousKey);
+ progression=transposeProgression(activeExercise.progression,activeKey);
+ correctAnswer=activeExercise.answer;
+ correctSecondaryKey=activeExercise.secondaryKey||'';
+ answerExplanation=activeExercise.explanation;
+ expectedRomanNumerals=activeExercise.expected;
+ correctNewKey=expectedNewKey(activeExercise,activeKey);
+ correctPivotRN=activeExercise.pivotRNs?.[activeExercise.pivotChordIndices?.[0]]||'';
+ updateExerciseSpecificUI();
+ document.getElementById('exercise-pill').textContent=`Progression ${activeExercise.id} / ${exerciseBank.length}`;
+ renderScore();
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
